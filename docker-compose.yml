@@ -1,0 +1,81 @@
+# Local / single-host deployment: Postgres+pgvector, API, dashboard.
+#   docker compose up -d --build                     -> http://localhost:8080
+#   docker compose --profile demo run --rm demo      -> load the synthetic demo catalog + eval runs
+name: shelfsense
+
+x-api-env: &api-env
+  SHELFSENSE_ENV: ${SHELFSENSE_ENV:-dev}
+  SHELFSENSE_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-shelfsense}:${POSTGRES_PASSWORD:-shelfsense}@db:5432/${POSTGRES_DB:-shelfsense}
+  SHELFSENSE_MODEL_BACKEND: ${SHELFSENSE_MODEL_BACKEND:-hf}
+  SHELFSENSE_ALLOW_STUB_FALLBACK: ${SHELFSENSE_ALLOW_STUB_FALLBACK:-true}
+  SHELFSENSE_EMBEDDING_MODEL: ${SHELFSENSE_EMBEDDING_MODEL:-google/siglip-base-patch16-224}
+  SHELFSENSE_EMBEDDING_DIM: ${SHELFSENSE_EMBEDDING_DIM:-768}
+  SHELFSENSE_CLASSIFIER_DIR: /models/classifier
+  SHELFSENSE_DETECTOR_WEIGHTS: /models/detector/best.pt
+  SHELFSENSE_API_KEY: ${SHELFSENSE_API_KEY:-}
+  SHELFSENSE_CORS_ORIGINS: ${SHELFSENSE_CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shelfsense}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shelfsense}
+      POSTGRES_DB: ${POSTGRES_DB:-shelfsense}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  api:
+    image: ${API_IMAGE:-shelfsense-api:local}
+    build:
+      context: ./backend
+      args:
+        INSTALL_ML: ${INSTALL_ML:-true}
+        TORCH_INDEX: ${TORCH_INDEX:-https://download.pytorch.org/whl/cpu}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment: *api-env
+    volumes:
+      - ./models:/models:ro
+      - media:/data/media
+      - hf-cache:/home/app/.cache/huggingface
+    ports:
+      - "8000:8000"
+
+  web:
+    image: ${WEB_IMAGE:-shelfsense-web:local}
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "8080:8080"
+
+  demo:
+    profiles: ["demo"]
+    image: python:3.11-slim
+    working_dir: /ml
+    volumes:
+      - ./ml:/ml
+    environment:
+      SHELFSENSE_API_URL: http://api:8000
+      SHELFSENSE_API_KEY: ${SHELFSENSE_API_KEY:-}
+    depends_on:
+      - api
+    command: >
+      sh -c "pip install -q -r requirements-test.txt && sh scripts/demo.sh"
+
+volumes:
+  pgdata:
+  media:
+  hf-cache:

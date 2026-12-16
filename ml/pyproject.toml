@@ -1,0 +1,11 @@
+[project]
+name = "shelfsense-ml"
+version = "1.0.0"
+description = "ShelfSense training and evaluation pipeline"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+include = ["shelfsense_ml*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

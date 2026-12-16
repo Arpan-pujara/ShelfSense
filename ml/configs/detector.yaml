@@ -1,0 +1,31 @@
+# RT-DETR shelf detector (classes: 0=product, 1=gap)
+seed: 0
+model: rtdetr-l.pt            # COCO-pretrained; rtdetr-x.pt for best accuracy
+data: data/shelves/data.yaml  # written by `prepare_detection split`
+project: runs/detector
+name: rtdetr-l-shelves
+export_dir: ../models/detector
+
+train:
+  epochs: 80
+  imgsz: 1024                 # dense shelves need resolution
+  batch: 8
+  lr0: 0.0001
+  lrf: 0.01
+  weight_decay: 0.0001
+  warmup_epochs: 3
+  patience: 15
+  workers: 8
+  device: null                # auto
+  amp: true
+  fliplr: 0.5
+  degrees: 2.0
+  scale: 0.3
+  mosaic: 0.5
+
+eval:
+  split: test                 # the held-out stores
+  conf: 0.25                  # must match SHELFSENSE_DETECTOR_CONF
+  iou_nms: 0.6
+  report: reports/detector_heldout.json
+  api_url: null               # e.g. http://localhost:8000 to show results in the dashboard

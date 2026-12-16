@@ -1,0 +1,7 @@
+# Real models (installed in the Docker image unless INSTALL_ML=false).
+# torch/torchvision come from the index chosen by the TORCH_INDEX build arg (CPU or CUDA).
+transformers>=4.44
+sentencepiece>=0.2      # SigLIP tokenizer
+protobuf>=5.28
+timm>=1.0.9
+ultralytics>=8.3.0

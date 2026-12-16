@@ -1,0 +1,20 @@
+# Production overrides: pinned images (set API_IMAGE / WEB_IMAGE), no public DB port,
+# secrets from .env on the host, strict model loading (fail instead of silently using stubs).
+services:
+  db:
+    ports: !reset []
+  api:
+    build: !reset null
+    environment:
+      SHELFSENSE_ENV: prod
+      SHELFSENSE_ALLOW_STUB_FALLBACK: "false"
+      SHELFSENSE_LOG_JSON: "true"
+    ports: !reset []
+    deploy:
+      resources:
+        limits:
+          memory: 6g
+  web:
+    build: !reset null
+    ports:
+      - "80:8080"

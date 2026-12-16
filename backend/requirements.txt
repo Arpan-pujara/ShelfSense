@@ -1,0 +1,14 @@
+# API serving (always installed)
+fastapi>=0.115,<1
+uvicorn[standard]>=0.32
+gunicorn>=23.0
+sqlalchemy>=2.0.36,<2.1
+psycopg[binary]>=3.2
+pgvector>=0.3.6
+alembic>=1.14
+pydantic>=2.9,<3
+pydantic-settings>=2.6
+python-multipart>=0.0.17
+prometheus-client>=0.21
+numpy>=1.26
+pillow>=10.4

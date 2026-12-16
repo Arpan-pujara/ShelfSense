@@ -1,0 +1,23 @@
+# Fine-grained SKU classifier on product crops
+seed: 0
+name: vit-b16-sku
+arch: vit_base_patch16_224.augreg2_in21k_ft_in1k   # any timm model works
+export_dir: ../models/classifier
+api_url: null
+
+data:
+  crops_csv: data/crops/crops.csv
+  val_stores: null            # list of store ids; null = random 20% of stores
+  val_frac: 0.2
+
+train:
+  epochs: 30
+  batch: 64
+  lr: 0.00003                 # backbone; head uses 10x
+  weight_decay: 0.05
+  warmup_frac: 0.05
+  label_smoothing: 0.1
+  drop_path: 0.1
+  grad_clip: 1.0
+  patience: 5
+  workers: 8

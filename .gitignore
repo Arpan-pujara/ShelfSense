@@ -1,0 +1,75 @@
+# ---------------------------------------------------------------- OS / editors
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---------------------------------------------------------------- secrets / local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+docker-compose.override.yml
+
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+.venv/
+venv/
+env/
+.python-version
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------- Node / frontend
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+.vite/
+npm-debug.log*
+yarn-error.log*
+.eslintcache
+
+# ---------------------------------------------------------------- data, models, experiment outputs
+# datasets and generated reports
+ml/data/
+ml/reports/
+data/
+# training runs / trackers
+ml/runs/
+runs/
+wandb/
+mlruns/
+lightning_logs/
+# trained or downloaded weights (keep the empty model folders)
+/models/*/*
+!/models/*/.gitkeep
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.safetensors
+# uploaded images stored by the API
+media/
+
+# ---------------------------------------------------------------- logs / scratch
+*.log
+logs/
+tmp/
+_to_delete/
