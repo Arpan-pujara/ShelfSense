@@ -18,8 +18,11 @@ export function Layout() {
     <div className="shell">
       <aside className="side">
         <div className="brand">
-          <span className="logo" aria-hidden>▮▮▯</span> ShelfSense
+          <span className="logo" aria-hidden /> ShelfSense <em>dashboard</em>
         </div>
+        <a className="lab" href="https://www.phanova.in/lab" target="_blank" rel="noopener noreferrer">
+          PHANOVA LAB · EXPERIMENT
+        </a>
         <nav>
           {NAV.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === "/"}>
@@ -38,6 +41,9 @@ export function Layout() {
             </dl>
           )}
         </div>
+        <p className="credit">
+          A <a href="https://www.phanova.in/lab" target="_blank" rel="noopener noreferrer">Phanova Lab</a> prototype by Arpan Pujara
+        </p>
       </aside>
       <main className="main">
         <Outlet />

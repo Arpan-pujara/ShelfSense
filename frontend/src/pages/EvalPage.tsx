@@ -16,7 +16,7 @@ const LABELS: Record<string, string> = {
   n_images: "Images", n_queries: "Queries", conf_threshold: "Conf. threshold", p50_latency_ms: "p50 latency (ms)",
   p95_latency_ms: "p95 latency (ms)", n_gt: "GT boxes", n_pred: "Predictions", ap50: "AP@50", f1: "F1", train_loss: "Train loss", epoch: "Best epoch",
 };
-const COLORS = ["#0f766e", "#d97706", "#4f46e5", "#be185d", "#0369a1"];
+const COLORS = ["#b98cff", "#f5b942", "#f7a8d8", "#7fe0b0", "#93c5fd"];
 const isRate = (k: string) => !/latency|n_|epoch|loss|threshold/.test(k);
 
 function ApiKeySettings() {
@@ -89,7 +89,7 @@ export function EvalPage() {
               {trend.length < 2 ? <p className="muted">Register more runs to see a trend.</p> : (
                 <ResponsiveContainer width="100%" height={220}>
                   <LineChart data={trend} margin={{ top: 8, right: 16, bottom: 0, left: -12 }}>
-                    <CartesianGrid stroke="#e5e7eb" vertical={false} />
+                    <CartesianGrid stroke="#2c2145" vertical={false} />
                     <XAxis dataKey="name" tick={{ fontSize: 12 }} />
                     <YAxis domain={[0, 1]} tickFormatter={(v) => `${Math.round(v * 100)}%`} tick={{ fontSize: 12 }} />
                     <Tooltip formatter={(v: number) => pct(v)} />
@@ -104,7 +104,7 @@ export function EvalPage() {
             <Card title="Precision–recall at IoU 0.5">
               <ResponsiveContainer width="100%" height={280}>
                 <LineChart margin={{ top: 8, right: 16, bottom: 16, left: -12 }}>
-                  <CartesianGrid stroke="#e5e7eb" />
+                  <CartesianGrid stroke="#2c2145" />
                   <XAxis type="number" dataKey="r" domain={[0, 1]} tickFormatter={(v) => `${Math.round(v * 100)}%`} label={{ value: "Recall", position: "insideBottom", offset: -8 }} tick={{ fontSize: 12 }} />
                   <YAxis type="number" domain={[0, 1]} tickFormatter={(v) => `${Math.round(v * 100)}%`} tick={{ fontSize: 12 }} />
                   <Tooltip formatter={(v: number) => pct(v)} labelFormatter={(v) => `recall ${pct(Number(v))}`} />
